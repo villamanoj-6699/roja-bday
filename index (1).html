@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Roja!</title>
+<meta name="claude:search" content="A password-protected birthday surprise website for Roja from Sathvi. Tap through a playful prank question, a Happy Birthday screen with a polaroid photo, a cake to blow out, a memories page and a heartfelt letter. Blue gingham and red checkered scrapbook style, like a digital birthday card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#dbe9f7;--sky2:#c3dbf2;--red:#c8372d;--ink:#7a1f1a;--paper:#fffaf2;--card:#fff;--shadow:rgba(80,20,15,.28);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#1d2b44;--sky2:#26385a;--red:#ef6a5e;--ink:#ffd9d2;--paper:#2a2230;--card:#33293a;--shadow:rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--sky:#1d2b44;--sky2:#26385a;--red:#ef6a5e;--ink:#ffd9d2;--paper:#2a2230;--card:#33293a;--shadow:rgba(0,0,0,.5);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;font-family:"Fredoka",system-ui,sans-serif;color:var(--ink);background-color:var(--sky);
+background-image:repeating-linear-gradient(0deg,var(--sky2) 0 24px,transparent 24px 48px),repeating-linear-gradient(90deg,var(--sky2) 0 24px,transparent 24px 48px);overflow:hidden}
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:34px;z-index:5;pointer-events:none;
+background:conic-gradient(var(--red) 25%,var(--paper) 0 50%,var(--red) 0 75%,var(--paper) 0) 0 0/34px 34px}
+body::before{top:0;height:calc(34px + env(safe-area-inset-top,0px))}
+body::after{bottom:0;height:calc(34px + env(safe-area-inset-bottom,0px))}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:70px 24px;text-align:center;overflow-y:auto}
+.screen.on{display:flex;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+h1,h2{margin:0;font-weight:600;line-height:1.05}
+.big{font-size:clamp(2.4rem,11vw,4.2rem);color:var(--red);letter-spacing:.01em;transform:rotate(-3deg)}
+.script{font-family:"Pacifico",cursive;font-size:clamp(2.6rem,13vw,4.6rem);color:var(--red);font-weight:400}
+p{margin:0;font-size:1.1rem;max-width:30ch}
+.card{background:var(--card);padding:14px 14px 10px;border-radius:6px;box-shadow:0 8px 18px var(--shadow)}
+.btn{font:inherit;font-weight:600;font-size:1.1rem;border:3px solid var(--card);background:var(--red);color:#fff;padding:11px 26px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 var(--ink);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:var(--paper);color:var(--red);border-color:var(--red)}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;min-height:56px}
+input{font:inherit;font-size:1.1rem;padding:12px 16px;border-radius:999px;border:3px solid var(--red);background:var(--paper);color:var(--ink);text-align:center;width:min(280px,80vw)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.err{min-height:1.4em;font-size:1rem;color:var(--red)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.photo{position:relative;width:min(220px,58vw);aspect-ratio:3/4;background:var(--sky2);display:grid;place-items:center;cursor:pointer;overflow:hidden;font-size:.95rem}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo input{display:none}
+.polaroid{transform:rotate(3deg)}
+.cake{width:min(260px,70vw);cursor:pointer}
+.flame{transform-origin:50% 100%;animation:flick .5s infinite alternate}
+@keyframes flick{to{transform:scale(1.15,.9) rotate(4deg)}}
+.out .flame{display:none}
+.mem{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.mem .card{width:min(150px,40vw)}
+.mem .photo{width:100%;aspect-ratio:1;font-size:.8rem}
+.mem .card:nth-child(odd){transform:rotate(-3deg)}.mem .card:nth-child(even){transform:rotate(2.5deg)}
+.cap{font-family:"Caveat",cursive;font-size:1.25rem;padding-top:6px;color:var(--ink)}
+.letter{background:var(--paper);padding:22px 24px;border-radius:6px;box-shadow:0 8px 18px var(--shadow);max-width:min(440px,92vw);text-align:left;font-family:"Caveat",cursive;font-size:1.45rem;line-height:1.4;min-height:300px;background-image:repeating-linear-gradient(transparent 0 33px,var(--sky2) 33px 34px)}
+.mascot{width:130px}
+.hero{width:min(170px,44vw);aspect-ratio:4/5;object-fit:cover;border:6px solid var(--card);border-radius:18px;box-shadow:0 8px 18px var(--shadow);transform:rotate(-3deg)}
+.hero.wide{width:min(280px,72vw);aspect-ratio:auto;object-fit:contain;transform:rotate(2deg)}
+#c{position:fixed;inset:0;pointer-events:none;z-index:9}
+.hint{font-size:.85rem;opacity:.75}
+@media (prefers-reduced-motion:reduce){.screen.on,.flame{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<section class="screen on" id="s0">
+  <img class="hero" alt="Cute cartoon boy holding a glowing star" src="start-photo.jpg">
+  <h1 class="big">A surprise for you</h1>
+  <p>Enter the password to open it.</p>
+  <input id="pw" type="password" placeholder="Password" autocomplete="off" aria-label="Password">
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn" id="go">Open</button>
+  <p class="hint">Hint: your name, lowercase</p>
+</section>
+
+<section class="screen" id="s1">
+  <h2 class="big" style="font-size:clamp(1.8rem,8vw,2.8rem)">Roja, be honest…</h2>
+  <p style="font-size:1.4rem">Did you think I forgot your birthday?</p>
+  <div class="row" id="q"><button class="btn" id="yes">Yes</button><button class="btn alt" id="no">No</button></div>
+  <p class="hint">Choose carefully.</p>
+</section>
+
+<section class="screen" id="s1b">
+  <h1 class="big">How dare you!</h1>
+  <img class="hero wide" alt="Cartoon boy giving an angry, unimpressed look" src="angry-photo.jpg">
+  <p>As if I could ever forget my favourite person.</p>
+  <button class="btn" data-go="s1">Try again</button>
+</section>
+
+<section class="screen" id="s2">
+  <div class="script">Happy Birthday</div>
+  <div class="card polaroid"><label class="photo" data-src="3.jpeg">Tap to add Roja’s photo<input type="file" accept="image/*"></label><div class="cap">Roja, 2026</div></div>
+  <h2 style="font-size:2.2rem;font-family:Pacifico,cursive;font-weight:400">Roja!</h2>
+  <button class="btn" data-go="s3">Next</button>
+</section>
+
+<section class="screen" id="s3">
+  <h1 class="big">Make a wish</h1>
+  <svg class="cake" id="cake" viewBox="0 0 260 230" role="button" tabindex="0" aria-label="Blow out the candles">
+    <g fill="#e9b872"><rect x="30" y="150" width="200" height="70" rx="10"/></g>
+    <path d="M30 160q15 22 30 0t30 0 30 0 30 0 30 0 30 0 20 0V150H30z" fill="#fff"/>
+    <rect x="56" y="100" width="148" height="55" rx="10" fill="#f5c9cf"/>
+    <path d="M56 110q12 18 24 0t24 0 24 0 24 0 24 0 24 0V100H56z" fill="#fff"/>
+    <g fill="#c8372d"><circle cx="90" cy="135" r="5"/><circle cx="130" cy="140" r="5"/><circle cx="170" cy="135" r="5"/></g>
+    <g fill="#5aa9e6"><rect x="84" y="62" width="10" height="38" rx="3"/><rect x="125" y="62" width="10" height="38" rx="3"/><rect x="166" y="62" width="10" height="38" rx="3"/></g>
+    <g fill="#ffb627"><path class="flame" d="M89 58q-8-12 0-24 8 12 0 24z"/><path class="flame" d="M130 58q-8-12 0-24 8 12 0 24z"/><path class="flame" d="M171 58q-8-12 0-24 8 12 0 24z"/></g>
+  </svg>
+  <p id="wishmsg">Close your eyes, make a wish, then tap the cake to blow out the candles.</p>
+  <button class="btn" id="next3" data-go="s4" style="display:none">Next</button>
+</section>
+
+<section class="screen" id="s4">
+  <div class="script" style="font-size:clamp(2.2rem,10vw,3.4rem)">Memories</div>
+  <div class="mem">
+    <div class="card"><label class="photo" data-src="1.jpg">Add photo<input type="file" accept="image/*"></label><div class="cap">Our first selfie</div></div>
+    <div class="card"><label class="photo" data-src="2.jpg">Add photo<input type="file" accept="image/*"></label><div class="cap">That one trip</div></div>
+  </div>
+  <button class="btn" data-go="s5">Read my letter</button>
+</section>
+
+<section class="screen" id="s5">
+  <div class="letter" id="letter"></div>
+  <button class="btn" id="again">Celebrate again</button>
+  <button class="btn alt" id="rewish" style="display:none">See the birthday wish again</button>
+</section>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},all=function(s){return document.querySelectorAll(s)};
+function show(id){all('.screen').forEach(function(s){s.classList.remove('on')});$('#'+id).classList.add('on');if(id==='s5')typeLetter();if(id==='s2')boom()}
+all('[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.go)})});
+
+function unlock(){
+  if($('#pw').value.trim().toLowerCase()==='roja'){show('s1')}
+  else{$('#err').textContent='Wrong password. Try again!';var p=$('#pw');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}
+}
+$('#go').addEventListener('click',unlock);
+$('#pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+
+$('#yes').addEventListener('click',function(){show('s1b')});
+$('#no').addEventListener('click',function(){show('s2')});
+var yes=$('#yes');
+function dodge(){var r=$('#q').getBoundingClientRect();yes.style.position='relative';yes.style.left=(Math.random()*120-60)+'px';yes.style.top=(Math.random()*50-25)+'px'}
+yes.addEventListener('mouseenter',dodge);
+
+all('.photo input').forEach(function(inp){inp.addEventListener('change',function(){
+  var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){var im=document.createElement('img');im.alt='Photo';im.src=rd.result;inp.parentNode.appendChild(im)};rd.readAsDataURL(f)})});
+
+function blow(){var c=$('#cake');if(c.classList.contains('out'))return;c.classList.add('out');
+  $('#wishmsg').textContent='Your wish is on its way, Roja. It’s going to come true.';$('#next3').style.display='inline-block';boom()}
+$('#cake').addEventListener('click',blow);
+$('#cake').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
+
+var text="Dear Roja,\n\nHappy birthday! I’m wishing you happiness, success, peace, good health and countless reasons to smile. Never forget how amazing, kind and loved you are. You deserve nothing but the very best.\n\nNo matter where life takes us, I hope we always stay this close and keep making memories together. Thank you for being the wonderful person you are and for making my life brighter every single day.\n\nHave the happiest birthday and enjoy every moment of your special day. I love you so much!\n\nLove,\nSathvi ♥";
+var typing=null;
+var wishTimer=null;
+function offerWish(){clearTimeout(wishTimer);wishTimer=setTimeout(function(){$('#rewish').style.display='inline-block'},5000)}
+function typeLetter(){var el=$('#letter');clearInterval(typing);clearTimeout(wishTimer);$('#rewish').style.display='none';el.textContent='';var i=0;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.innerText=text;offerWish();return}
+  typing=setInterval(function(){el.innerText=text.slice(0,++i);if(i>=text.length){clearInterval(typing);boom();offerWish()}},28)}
+$('#again').addEventListener('click',boom);
+$('#rewish').addEventListener('click',function(){
+  $('#pw').value='';$('#err').textContent='';
+  $('#cake').classList.remove('out');$('#next3').style.display='none';
+  $('#wishmsg').textContent='Close your eyes, make a wish, then tap the cake to blow out the candles.';show('s0')});
+
+/* Photos: put these files next to index.html. Missing ones simply show the "add photo" placeholder.
+   start-photo.jpg  = starting page picture
+   angry-photo.jpg  = "How dare you!" picture
+   3.jpeg           = Happy Birthday polaroid (Roja’s photo)
+   1.jpg, 2.jpg     = Memories page (two photos) */
+all('.photo[data-src]').forEach(function(l){var im=new Image();im.alt='Photo';
+  im.onload=function(){l.appendChild(im)};im.src=l.getAttribute('data-src')});
+
+var cv=$('#c'),cx=cv.getContext('2d'),parts=[],raf=null;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function boom(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cols=['#c8372d','#5aa9e6','#ffb627','#f5c9cf','#ffffff'];
+  for(var i=0;i<110;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,s:Math.random()*7+4,c:cols[i%5],r:Math.random()*6,l:100});
+  if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.l>0});
+  parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/30);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+  raf=parts.length?requestAnimationFrame(tick):null}
+})();
+</script>
+</body>
+</html>
